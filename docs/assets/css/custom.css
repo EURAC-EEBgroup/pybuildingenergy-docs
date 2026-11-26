@@ -103,4 +103,8 @@ th, td { word-wrap:break-word; text-align:left; }
 *::-webkit-scrollbar-thumb { background:var(--en-line-strong); }
 
 /* Wordmark used by the pyBuildingEnergy showcase. */
-.pbe-wordmark { font-family: var(--en-font-display); font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 800; font-stretch: 118%; letter-spacing: -.04em; line-height: 1; color: var(--en-ink-strong); overflow-wrap: anywhere; }
+/* Home wordmark: px/vw instead of rem, because Material scales the root font size up on wide screens */
+.pbe-wordmark { font-family: var(--en-font-display); font-size: clamp(28px, 2.9vw, 44px); font-weight: 800; font-stretch: 118%; letter-spacing: -.035em; line-height: 1.05; color: var(--en-ink-strong); white-space: nowrap; max-width: 100%; margin: .2em 0 .4em; }
+@media (max-width: 76.25em) { .pbe-wordmark { font-size: clamp(26px, 4.6vw, 40px); } }   /* tablet, no sidebar */
+@media (max-width: 44.9375em) { .pbe-wordmark { font-size: clamp(24px, 8.2vw, 36px); letter-spacing: -.03em; } }  /* phone */
+@media (max-width: 22.5em) { .pbe-wordmark { font-size: 8.6vw; font-stretch: 100%; } }  /* very narrow phones */
