@@ -93,14 +93,14 @@ In each not thermal adjacent zone the calcualtion of heat transfer coefficent by
 
 ---
 ```python
-def transmission_heat_transfer_coefficient_ISO13789(cls, adj_zone, n_ue=0.5, qui=0)
+def transmission_heat_transfer_coefficient_ISO13789(cls, adj_zone, n_ue=None, qui=0)
 ```
 
 ### Inputs
 | Name | Type | Description |
 |------|------|--------------|
 | `adj_zone` | `dict` | Dictionary containing the geometric and physical properties of the adjacent (unconditioned) zone. Must include surface orientations, areas, U-values, and volume. |
-| `n_ue` | `float`, default `0.5` | Air change rate (h⁻¹) between the unconditioned zone and the external environment. |
+| `n_ue` | `float` or `None`, default `None` | Air change rate (h⁻¹) between the unconditioned zone and the external environment. If `None`, the ventilation term follows ISO 52016-1 Formula 6 (`c_ztu;ve = 0.5`); if given, the legacy ISO 13789 expression `0.33 · V · n_ue` is used. |
 | `qui` | `float`, default `0` | Airflow rate (m³/h) between conditioned and unconditioned zones. Typically zero to avoid underestimating transmission. |
 
 ---
@@ -225,28 +225,19 @@ In this function, we focus on the **unconditioned zone contribution** (`H_u`).
 ### Example
 
 ```python
-def transmission_heat_transfer_coefficient_ISO13789(BUI, adj_zone_name, n_ue=0.5, qui=0):
-    adj = get_adj_zone(BUI, adj_zone_name)
-    A = np.asarray(adj["area_facade_elements"], dtype=float)
-    U = np.asarray(adj["transmittance_U_elements"], dtype=float)
-    ORI = np.asarray(adj["orientation_elements"])
-    # Define which orientations correspond to zt-ztu interface (project specific rule):
-    mask_interface = is_interface_to_conditioned_zone(ORI, adj, BUI)   # boolean mask
-    Hd_zt_ztu  = float(np.sum(A[mask_interface] * U[mask_interface]))   # Eq. (4.10)
-    Hd_ztu_ext = float(np.sum(A[~mask_interface] * U[~mask_interface])) # Eq. (4.11)
+from pybuildingenergy.source.ventilation import transmission_heat_transfer_coefficient_ISO13789
 
-    # Ventilation terms (Eq. 4.12)
-    Vu = float(adj["volume"])
-    que = Vu * n_ue
-    Hve_ue = 0.33 * que
-    Hve_iu = 0.33 * float(qui)
+# `adj_zone` is one entry of the building's adjacent (unconditioned) zones declaration
+adj_zone = building_object["adjacent_zones"][0]   # requires building["adj_zones_present"] = True
 
-    Hue = Hd_ztu_ext + Hve_ue
-    Hiu = Hd_zt_ztu + Hve_iu
-    Hztu_tot = Hue + Hiu                                 # Eq. (4.12d)
-    b_ztu_m  = Hue / Hztu_tot if Hztu_tot > 0 else 1.0   # Eq. (4.13)
-    return float(Hztu_tot), float(b_ztu_m)
+H_ztu_tot, b_ztu_m, F_ztc_ztu_m = transmission_heat_transfer_coefficient_ISO13789(
+    adj_zone, n_ue=None, qui=0
+)
 ```
+
+The calculation is implemented in `pybuildingenergy.source.unconditioned_zone_52016_1`
+(`compute_zone_coefficients` returns the full `UnconditionedZoneCoefficients`, including the
+separate transmission and ventilation terms and notes on the formula used).
 
 - `H_ztu_tot` `[W·K⁻¹]` — total coupling of the unconditioned zone.
 - `b_ztu_m` `[-]` — monthly factor (in the current code computed once from static inputs).

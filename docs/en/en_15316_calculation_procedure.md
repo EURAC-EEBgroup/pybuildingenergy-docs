@@ -42,7 +42,7 @@ Herunder explanation of **what the script does** and **comments each function**,
 
 ```python
 class HeatingSystemCalculator:
-    \"\"\"Calcolatore secondo EN 15316-1 con 4 tipologie C.2–C.5.\"\"\"
+    \"\"\"Calculate according to the EN 15316-1 with 4 typologies C.2–C.5.\"\"\"
 ```
 
 ### `__init__(self, input_data)`

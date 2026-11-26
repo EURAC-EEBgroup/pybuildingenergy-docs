@@ -1,28 +1,47 @@
 
 ---
-<figure align="center">
-  <img src="assets/images/Logo_pyBuild.png" alt="pybuildingenergy" width="400px">
-</figure>
+<div class="pbe-wordmark" aria-label="pyBuildingEnergy">pyBuildingEnergy</div>
 ---
 
 
 *Please cite us if you use this library*: 
-[![DOI](https://zenodo.org/badge/761715706.svg)](https://zenodo.org/doi/10.5281/zenodo.10887919)
+[![DOI](assets/images/doi-badge.svg)](https://zenodo.org/doi/10.5281/zenodo.10887919)
 ---
 
 <h1 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #df1b12;">
-  Introduction: EPBD Requirements for ISO EN 52000 and ISO 15316 Standards
+  pyBuildingEnergy: building performance, made inspectable
 </h1>
 
 <div style="border-left: 4px solid #D30000; padding: 10px; margin: 10px 0;">
 <strong>Note:</strong> 
-!!! New version available !!!
-New features: 
-- Calculation of multizona considering adiabiatic walls between zones with the same use destination
-- Calculation with non heated zones 
-- 
+!!! New version available: 2.2.1 !!!
+
+- <strong>2.2.1</strong>: fix for hourly profiles in the multizone simulation. Earlier versions silently used flat profiles in every zone, so multizone results with profiles change after upgrading (single-zone simulations are not affected). New ASHRAE 140-2023 Section 11 air-side tests for the EN 16798-5-1 AHU.
+- <strong>2.2.0</strong>: EN 16798-5-1 air handling unit extensions (humidification and dehumidification, heat recovery to Annex D, leakage, recirculation, frost protection, ground preheating, central multizone AHU with VAV, national data sets EN and IT), new EN 16798-5-2 module and EN 16798-7 zone air-flow mass balance.
+- Multizone buildings (shared partitions, unconditioned and free-floating zones) and adaptive envelope (EN ISO 52016-3) since 2.1.x.
 
 </div>
+
+> **Validation status — October 2026**
+>
+> The ISO 52016-1 hourly engine has been checked against ANSI/ASHRAE Standard 140-2023 Section 7 and the ISO 52016-1 verification cases. Reproducible scripts and HTML reports are available in the source repository; copyrighted standard tables and climate files are intentionally not distributed.
+
+!!! info "Current library reference — version 2.2.1"
+    Explore the [calculation workflow](reference/workflows.md), [standards and scope](reference/standards.md), [component API](reference/components.md), and [configuration fields](reference/configuration.md). The detailed pages below include earlier material; consult the current reference and source for newer features and interfaces.
+
+### Start here
+
+```bash
+pip install pybuildingenergy
+```
+
+- [Thermal zones](thermal_zones.md)
+- [ISO 52016-1 inputs](iso_52016_input.md)
+- [Weather data](weather_data.md)
+- [Heating-system procedure](heating_system_procedure.md)
+- [EN 16798 - Ventilation, air flows and air handling units](en_16798_ventilation.md)
+- [EN ISO 52016-3 - Adaptive envelope elements](iso_52016_3_adaptive_envelope.md)
+- [Validation reports and implementation audits](https://github.com/EURAC-EEBgroup/pyBuildingEnergy/tree/master/docs)
 
 
 ### **ISO EN 52000 - Overarching Standards**
@@ -35,7 +54,7 @@ The ISO EN 52000 overarching standards are:
 
 1. **ISO EN 52000-1**: General framework and procedures for EPB assessment
 2. **ISO EN 52003-1**: Indicators, requirements, ratings and certificates
-3. **ISO EN 52010-1**: Internal environmental parameters
+3. **ISO EN 52010-1**: External climatic conditions (conversion of climatic data)
 4. **ISO EN 52016-1**: Internal temperatures and energy needs for heating/cooling
 5. **ISO EN 52018-1**: Indicators for overall energy performance
 
@@ -76,22 +95,8 @@ The most recent revision of the EPBD was published in May 2024, further strength
 
 ### **pyBuildingEnergy: the python library for building performance assessment**
 
-**pyBuildingEnergy** aims to provide an assessment of building performance both in terms of energy and comfort. In this initial release, it is possible to assess the energy performance of the building using ISO EN 52106-1:2018, EN ISO 52010-1:2018, EN 15316-1:2018, EN 16798-1:2018, EN 16798-7:2018, etc.. Additional modules will be added for a more comprehensive evaluation of performance, assessing ventilation, renewable energies, HVAC systems, etc.
-The actual calculation methods for the assessment of building performance are the following:
-
-- [x] the (sensible) energy need for heating and cooling, based on hourly or monthly calculations;
-
-- [ ] the latent energy need for (de-)humidification, based on hourly or monthly calculations;
-
-- [x] the internal temperature, based on hourly calculations;
-
-- [x] the sensible heating and cooling load, based on hourly calculations;
-
-- [ ] the moisture and latent heat load for (de-)humidification, based on hourly calculations;
-
-- [ ] the design sensible heating or cooling load and design latent heat load using an hourly calculation interval;
-
-- [ ] the conditions of the supply air to provide the necessary humidification and dehumidification.
+**pyBuildingEnergy** aims to provide an assessment of building performance both in terms of energy and comfort. The library uses EN ISO 52016-1:2018, EN ISO 52010-1:2018, EN 15316-1:2018, EN 16798-1:2018, EN 16798-7:2018 and related standards. Additional modules cover ventilation, renewable energy and HVAC systems.
+The library includes thermal-zone, system and accounting calculations. Available methods, their inputs and limitations are described in the [component reference](reference/components.md) and [standards overview](reference/standards.md).
 
 The calculation methods can be used for residential or non-residential buildings, or a part of it, referred to as "the building" or the "assessed object".
 ISO EN 52016-1:2018 also contains specifications for the assessment of thermal zones in the building or in the part of a building. The calculations are performed per thermal zone. In the calculations, the thermal zones can be assumed to be thermally coupled or not.
@@ -99,7 +104,7 @@ ISO EN 52016-1:2018 is applicable to buildings at the design stage, to new build
 
 ### **Weather Data**
 
-The tool can use wather data coming from 2 main sources:
+The tool can use weather data coming from two main sources:
 
 - pvgis api (https://re.jrc.ec.europa.eu/pvg_tools/en/) - PHOTOVOLTAIC GEOGRAPHICAL INFORMATION SYSTEM
 - .epw file from https://www.ladybug.tools/epwmap/
@@ -109,7 +114,7 @@ More details in the example folder
 ### **Domestic Hot Water - DHW**
 
 - [x] Calculation of volume and energy need for domestic hot water according to EN 12831-3. 
-- [] Assessment of thermal load based on the type of DHW system
+- [x] Assessment of DHW system design heat load according to EN 12831-3
 
 ### **Primary energy for heating**
 - [x] Calculation of primary energy for heating according to EN 15316-1:2018
@@ -168,11 +173,11 @@ Infinite - This project has received funding from the European Union’s Horizon
 Moderate - Horizon Europe research and innovation programme under grant agreement No 101069834, 
 with the aim of contributing to the development of open products useful for defining plausible scenarios for the decarbonization of the built environment
 
-Reagrding the DHW Calculation: 
+Regarding the DHW calculation:
 The work was developed using the regulations and results obtained from the spreadsheet created by the EPBCenter.
 
 
-## <h2 style="font-family: 'Segoe UI', TTahoma, Geneva, Verdana, sans-serif; color: #df1b12;">References</h2>
+## <h2>References</h2>
 
 1. **EPB Center** - The Energy Performance of Buildings Directive (EPBD)  
    https://epb.center/epb-standards/the-energy-performance-of-buildings-directive-epbd/
@@ -197,7 +202,7 @@ The work was developed using the regulations and results obtained from the sprea
 BSD 3-Clause License
 
 ## <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #df1b12;">Version</h2>
-0.2
+2.2.1
 
 ## <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #df1b12;">Maintainer</h2>
 Daniele Antonucci

@@ -1,13 +1,21 @@
-site_name: pybuildingenergy
-site_favicon: assets/images/favicon.png
-repo_url: https://github.com/EURAC-EEBgroup/pybuildingenergy-docs
+site_name: pyBuildingEnergy
+repo_url: https://github.com/EURAC-EEBgroup/pyBuildingEnergy
+repo_name: EURAC-EEBgroup/pyBuildingEnergy
 theme:
   name: material
   language: en
   logo: assets/images/favicon.png
-  # palette:
-  #   primary: red
-  #   accent: light-grey
+  favicon: assets/images/favicon.png
+  font: false
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - navigation.sections
     - navigation.top
@@ -17,10 +25,21 @@ nav:
   - Home: index.md
   # - Usage: usage.md
   # - API Reference: api.md
+  - Current library reference:
+    - Calculation workflow: reference/workflows.md
+    - Standards and scope: reference/standards.md
+    - Component and API reference: reference/components.md
+    - Configuration fields: reference/configuration.md
+    - Multizone declaration: reference/multizone_declaration.md
+    - Daylight and lighting: reference/daylight_lighting_multizone.md
+    - Standards errata: reference/standards_errata.md
   - Thermal zones: thermal_zones.md
   - Quality check: iso_52016_input_check.md
   # - Installation: installation.md
   - Weather data: weather_data.md
+  - Procedure:
+    - heating_system: heating_system_procedure.md
+    
   - ISO EN 52010:
     - ISO EN 52010 - Calculation procedure: iso_52010.md
   - ISO EN 52016:
@@ -33,13 +52,18 @@ nav:
     - ISO EN 52016 - Virtual ground temperature: iso_52016_virtual_ground_temperature.md
     - ISO EN 52016 - Aeral heat capacity: iso_52016_aeral_heat_capacity.md
     - ISO EN 52016 - Solar absorption: iso_52016_solar_absorption.md
+    - ISO EN 52016 - CO2 equivalent: iso_52016_co2_equivalent.md
     - ISO EN 52016 - Facade elements (nodes): iso_52016_node.md
     # - ISO EN 52016 - CO2 Equivalent: iso_52016_co2_equivalent.md
     - ISO EN 52016 - Overall procedure: iso_52016_overall_procedure.md
+  - EN ISO 52016-3:
+    - EN ISO 52016-3 - Adaptive envelope elements: iso_52016_3_adaptive_envelope.md
   - EN 12831-3:
     - EN 12831-3 - Introduction: en_12831_3_introduction.md
     - EN 12831-3 - Calculation procedure: en_12831_3_calculation.md
     
+  - EN 16798:
+    - EN 16798 - Ventilation, air flows and AHU: en_16798_ventilation.md
   - EN 15316:
     - EN 15316 - Introduction: en_15316.md
     - EN 15316 - Input: en_15316_input.md
@@ -47,6 +71,12 @@ nav:
     - EN 15316 - Generation Circuit: en_15316_generation_circuit.md
     - EN 15316 - HVAC System inputs: en_15316_system_inputs.md
     - EN 15316 - Calculation procedure: en_15316_calculation_procedure.md
+  - Implementation and validation:
+    - ASHRAE 140 validation: https://github.com/EURAC-EEBgroup/pyBuildingEnergy/tree/master/examples/ashrae140_bestest
+    - ISO 52016-1 validation: https://github.com/EURAC-EEBgroup/pyBuildingEnergy/tree/master/examples/iso52016_bestest
+    - DHW EN 12831-3 audit: https://github.com/EURAC-EEBgroup/pyBuildingEnergy/blob/master/docs/dhw_12831_3_audit.html
+    - Emission systems audit: https://github.com/EURAC-EEBgroup/pyBuildingEnergy/blob/master/docs/emission_15316_2_audit.html
+    - Distribution systems audit: https://github.com/EURAC-EEBgroup/pyBuildingEnergy/blob/master/docs/distribution_15316_3_audit.html
   
 
 plugins:
@@ -54,9 +84,7 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
-          setup_commands:
-            - import sys
-            - sys.path.append(".")
+          paths: [.]
           options:
             docstring_style: google
             show_signature_annotations: true
@@ -95,5 +123,3 @@ extra_javascript:
 
 extra_css:
   - assets/css/custom.css
-
-

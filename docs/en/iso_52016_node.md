@@ -144,11 +144,11 @@ PlnSum: [0 5 7 12]
 
 ---
 
-## <h2 style="color:#df1b12; margin-bottom:0px; font-weight:bold"><strong>Calculation of conduttance </strong></h2>
+## <h2 style="color:#df1b12; margin-bottom:0px; font-weight:bold"><strong>Calculation of conductance </strong></h2>
 
 
 ```python
-def Conduttance_node_of_element(cls, building_object, lambda_gr=2.0) -> conduttance_elements
+def Conductance_node_of_element(cls, building_object, lambda_gr=2.0) -> conductance_elements
 ```
 
 ###  Parameters
@@ -236,7 +236,7 @@ It defines the inter-nodal conductances (W/m²·K) that represent the heat trans
     | `GR` | \( h = 4/R_c \) |
 
 5. **Return**
-   The final 4×N matrix is wrapped in `conduttance_elements(h_pli_eli=h_pli_eli)`.
+   The final 4×N matrix is wrapped in `conductance_elements(h_pli_eli=h_pli_eli)`.
 
 
 !!! Note
@@ -271,12 +271,12 @@ It defines the inter-nodal conductances (W/m²·K) that represent the heat trans
 
 | Type | Description |
 |------|--------------|
-| `conduttance_elements` | Wrapper object containing the matrix `h_pli_eli` (4×N) where N = number of envelope elements. Each row corresponds to a node pair (`pli`, `pli−1`) and each column to an element. Units: **W/m²·K**. |
+| `conductance_elements` | Wrapper object containing the matrix `h_pli_eli` (4×N) where N = number of envelope elements. Each row corresponds to a node pair (`pli`, `pli−1`) and each column to an element. Units: **W/m²·K**. |
 
 ### Example
 
 ```python
-h = Conduttance_node_of_element(building_object=bui, lambda_gr=2.0)
+h = Conductance_node_of_element(building_object=bui, lambda_gr=2.0)
 H = h.h_pli_eli
 print(H.shape)  # (4, N)
 print(H[:, 0])  # conductance values for element #0

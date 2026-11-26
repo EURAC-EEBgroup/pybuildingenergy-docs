@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../en_12831_3_calculation/" rel="prev"/>
+<link href="../en_15316/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.5.34" name="generator"/>
+<title>EN 16798 - Ventilation, air flows and AHU - pyBuildingEnergy</title>
+<link href="../assets/stylesheets/main.35f28582.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
+<link href="../assets/_mkdocstrings.css" rel="stylesheet"/>
+<link href="../assets/css/custom.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#en-16798-ventilation-air-flows-and-air-handling-units">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="pyBuildingEnergy" class="md-header__button md-logo" data-md-component="logo" href=".." title="pyBuildingEnergy">
+<img alt="logo" src="../assets/images/favicon.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            pyBuildingEnergy
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              EN 16798 - Ventilation, air flows and AHU
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+</div>
+<div class="md-source__repository">
+    EURAC-EEBgroup/pyBuildingEnergy
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="pyBuildingEnergy" class="md-nav__button md-logo" data-md-component="logo" href=".." title="pyBuildingEnergy">
+<img alt="logo" src="../assets/images/favicon.png"/>
+</a>
+    pyBuildingEnergy
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+</div>
+<div class="md-source__repository">
+    EURAC-EEBgroup/pyBuildingEnergy
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    Home
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+<span class="md-ellipsis">
+    Current library reference
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            Current library reference
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reference/workflows/">
+<span class="md-ellipsis">
+    Calculation workflow
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reference/standards/">
+<span class="md-ellipsis">
+    Standards and scope
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reference/components/">
+<span class="md-ellipsis">
+    Component and API reference
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reference/configuration/">
+<span class="md-ellipsis">
+    Configuration fields
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reference/multizone_declaration/">
+<span class="md-ellipsis">
+    Multizone declaration
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reference/daylight_lighting_multizone/">
+<span class="md-ellipsis">
+    Daylight and lighting
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reference/standards_errata/">
+<span class="md-ellipsis">
+    Standards errata
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thermal_zones/">
+<span class="md-ellipsis">
+    Thermal zones
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_input_check/">
+<span class="md-ellipsis">
+    Quality check
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../weather_data/">
+<span class="md-ellipsis">
+    Weather data
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+<span class="md-ellipsis">
+    Procedure
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            Procedure
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../heating_system_procedure/">
+<span class="md-ellipsis">
+    heating_system
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+<span class="md-ellipsis">
+    ISO EN 52010
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            ISO EN 52010
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52010/">
+<span class="md-ellipsis">
+    ISO EN 52010 - Calculation procedure
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+<span class="md-ellipsis">
+    ISO EN 52016
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            ISO EN 52016
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Introduction
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_input/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Input
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_categorty_profile/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Category profiles
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_aggregate_surface/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Aggregate Surfaces
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_adj_zone/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Adjacent Zone
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_ventilation/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Ventilation
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_virtual_ground_temperature/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Virtual ground temperature
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_aeral_heat_capacity/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Aeral heat capacity
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_solar_absorption/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Solar absorption
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_co2_equivalent/">
+<span class="md-ellipsis">
+    ISO EN 52016 - CO2 equivalent
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_node/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Facade elements (nodes)
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_overall_procedure/">
+<span class="md-ellipsis">
+    ISO EN 52016 - Overall procedure
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+<span class="md-ellipsis">
+    EN ISO 52016-3
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_9">
+<span class="md-nav__icon md-icon"></span>
+            EN ISO 52016-3
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iso_52016_3_adaptive_envelope/">
+<span class="md-ellipsis">
+    EN ISO 52016-3 - Adaptive envelope elements
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_10" type="checkbox"/>
+<label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+<span class="md-ellipsis">
+    EN 12831-3
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_10_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_10">
+<span class="md-nav__icon md-icon"></span>
+            EN 12831-3
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_12831_3_introduction/">
+<span class="md-ellipsis">
+    EN 12831-3 - Introduction
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_12831_3_calculation/">
+<span class="md-ellipsis">
+    EN 12831-3 - Calculation procedure
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+<span class="md-ellipsis">
+    EN 16798
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
+<span class="md-nav__icon md-icon"></span>
+            EN 16798
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    EN 16798 - Ventilation, air flows and AHU
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    EN 16798 - Ventilation, air flows and AHU
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#how-ventilation-enters-the-zone-balance">
+<span class="md-ellipsis">
+      How ventilation enters the zone balance
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#en-16798-7-air-flow-rates-in-buildings">
+<span class="md-ellipsis">
+      EN 16798-7 - air flow rates in buildings
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#en-16798-5-1-air-handling-units">
+<span class="md-ellipsis">
+      EN 16798-5-1 - air handling units
+    </span>
+</a>
+<nav aria-label="EN 16798-5-1 - air handling units" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#single-zone-ahu-mechanical_supply">
+<span class="md-ellipsis">
+      Single-zone AHU: mechanical_supply
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#central-multizone-ahu-central_ahus">
+<span class="md-ellipsis">
+      Central multizone AHU: central_ahus
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#en-16798-5-2-packaged-ventilation-units-method-2">
+<span class="md-ellipsis">
+      EN 16798-5-2 - packaged ventilation units (Method 2)
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#validation-and-references">
+<span class="md-ellipsis">
+      Validation and references
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+<span class="md-ellipsis">
+    EN 15316
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            EN 15316
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_15316/">
+<span class="md-ellipsis">
+    EN 15316 - Introduction
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_15316_input/">
+<span class="md-ellipsis">
+    EN 15316 - Input
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_15316_heating_circuit/">
+<span class="md-ellipsis">
+    EN 15316 - Heating Circuit
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_15316_generation_circuit/">
+<span class="md-ellipsis">
+    EN 15316 - Generation Circuit
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_15316_system_inputs/">
+<span class="md-ellipsis">
+    EN 15316 - HVAC System inputs
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../en_15316_calculation_procedure/">
+<span class="md-ellipsis">
+    EN 15316 - Calculation procedure
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_13" type="checkbox"/>
+<label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+<span class="md-ellipsis">
+    Implementation and validation
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_13_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_13">
+<span class="md-nav__icon md-icon"></span>
+            Implementation and validation
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy/tree/master/examples/ashrae140_bestest">
+<span class="md-ellipsis">
+    ASHRAE 140 validation
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy/tree/master/examples/iso52016_bestest">
+<span class="md-ellipsis">
+    ISO 52016-1 validation
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy/blob/master/docs/dhw_12831_3_audit.html">
+<span class="md-ellipsis">
+    DHW EN 12831-3 audit
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy/blob/master/docs/emission_15316_2_audit.html">
+<span class="md-ellipsis">
+    Emission systems audit
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy/blob/master/docs/distribution_15316_3_audit.html">
+<span class="md-ellipsis">
+    Distribution systems audit
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#how-ventilation-enters-the-zone-balance">
+<span class="md-ellipsis">
+      How ventilation enters the zone balance
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#en-16798-7-air-flow-rates-in-buildings">
+<span class="md-ellipsis">
+      EN 16798-7 - air flow rates in buildings
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#en-16798-5-1-air-handling-units">
+<span class="md-ellipsis">
+      EN 16798-5-1 - air handling units
+    </span>
+</a>
+<nav aria-label="EN 16798-5-1 - air handling units" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#single-zone-ahu-mechanical_supply">
+<span class="md-ellipsis">
+      Single-zone AHU: mechanical_supply
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#central-multizone-ahu-central_ahus">
+<span class="md-ellipsis">
+      Central multizone AHU: central_ahus
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#en-16798-5-2-packaged-ventilation-units-method-2">
+<span class="md-ellipsis">
+      EN 16798-5-2 - packaged ventilation units (Method 2)
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#validation-and-references">
+<span class="md-ellipsis">
+      Validation and references
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<a class="md-content__button md-icon" href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy/edit/master/docs/en/en_16798_ventilation.md" title="Edit this page">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+</a>
+<h1 id="en-16798-ventilation-air-flows-and-air-handling-units">EN 16798 - Ventilation, air flows and air handling units<a class="headerlink" href="#en-16798-ventilation-air-flows-and-air-handling-units" title="Permanent link">¶</a></h1>
+<p>pyBuildingEnergy (from version 2.2.0) implements three parts of the EN 16798 series for ventilation:</p>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Module</th>
+<th>Role</th>
+<th>Coupled to the hourly ISO 52016-1 engine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EN 16798-7:2017</strong> (M5-5)</td>
+<td><code>ventilation_16798_7</code></td>
+<td>Air flow rates of a zone: leakage, vents, windows (airing), passive ducts and combustion air, solved in one mass balance</td>
+<td>Yes, through an <code>en16798_7</code> ventilation component (one per zone)</td>
+</tr>
+<tr>
+<td><strong>EN 16798-5-1:2017</strong> (Method 1)</td>
+<td><code>ventilation_16798_5_1</code>, <code>ahu_moisture_16798_5_1</code>, <code>central_ahu_16798_5_1</code></td>
+<td>Air handling unit (AHU): heat recovery, frost protection, coils, humidification, fans, leakage, recirculation, ground preheating, central multizone AHU with VAV</td>
+<td>Yes, through a <code>mechanical_supply</code> component or <code>building_parameters.central_ahus</code></td>
+</tr>
+<tr>
+<td><strong>EN 16798-5-2:2017</strong> (Method 2)</td>
+<td><code>ventilation_16798_5_2</code></td>
+<td>Monthly, yearly or bin calculation of small packaged ventilation units, including the extract-air heat pump</td>
+<td>No: standalone module</td>
+</tr>
+</tbody>
+</table>
+<p>The calculation chain is:</p>
+<pre class="mermaid"><code>flowchart LR
+  Z[ISO 52016-1&lt;br/&gt;zone heat balance] --&gt;|zone air temperature&lt;br/&gt;previous step| AHU
+  F[EN 16798-7&lt;br/&gt;required and natural air flows] --&gt; AHU[EN 16798-5-1&lt;br/&gt;AHU and system energy]
+  AHU --&gt;|supply flow and temperature&lt;br/&gt;as a ventilation stream| Z
+  AHU --&gt; E[Fan electricity, coil and&lt;br/&gt;humidifier energy]</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The implementation follows the standards and the EPB Center spreadsheets. It does not replace the standards, which should be used alongside it. Known deviations from the printed texts are listed in the <a href="../reference/standards_errata/">standards errata</a> and in the library CHANGELOG.</p>
+</div>
+<hr/>
+<h2 id="how-ventilation-enters-the-zone-balance">How ventilation enters the zone balance<a class="headerlink" href="#how-ventilation-enters-the-zone-balance" title="Permanent link">¶</a></h2>
+<p>ISO 52016-1 §6.5.10 inserts ventilation in the zone balance as a conductance and a source term. In pyBuildingEnergy every air flow is an additive <strong>ventilation stream</strong> <em>k</em>:</p>
+<div class="highlight"><pre><span></span><code>Q_k  = H_k · (T_source,k − T_zone)        [W]
+H_ve = Σ H_k                              [W/K]
+S_ve = Σ H_k · T_source,k                 [W]
+</code></pre></div>
+<p>The streams are declared in <code>building_parameters.ventilation.components</code>. Each component has a <code>name</code>, a <code>ventilation_type</code> and an optional <code>profile</code> (a column of the hourly profiles that scales the component):</p>
+<table>
+<thead>
+<tr>
+<th><code>ventilation_type</code></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constant_ach</code></td>
+<td>Constant air change rate (<code>air_changes_per_hour</code>), e.g. infiltration</td>
+</tr>
+<tr>
+<td><code>prescribed</code></td>
+<td>Fixed <code>heat_transfer_coefficient_w_k</code> and <code>source_temperature_c</code></td>
+</tr>
+<tr>
+<td><code>mechanical_supply</code></td>
+<td>EN 16798-5-1 AHU calculated at every time step</td>
+</tr>
+<tr>
+<td><code>en16798_7</code></td>
+<td>EN 16798-7 natural air flows (leaks, vents, windows, passive duct)</td>
+</tr>
+</tbody>
+</table>
+<p>A component without a profile is always active (e.g. infiltration); a component with a profile follows the schedule (e.g. the AHU). A misspelled profile of a <code>mechanical_supply</code> component raises <code>ValueError</code>, unless <code>"missing_profile_policy": "warn"</code> is set.</p>
+<p>When <code>components</code> is not given, the legacy single-stream path (<code>ventilation_type</code> = <code>temp_wind</code>, <code>occupancy</code>, <code>custom</code>, <code>eplus_infiltration_ext_area</code>, <code>sherman_grimsrud_like</code>) is used; see <a href="../iso_52016_ventilation/">ISO 52016 - Ventilation</a>.</p>
+<hr/>
+<h2 id="en-16798-7-air-flow-rates-in-buildings">EN 16798-7 - air flow rates in buildings<a class="headerlink" href="#en-16798-7-air-flow-rates-in-buildings" title="Permanent link">¶</a></h2>
+<p>Method 1 (clause 6) calculates the air flows of one ventilation zone. Mechanical, passive duct, combustion, window, vent and envelope leakage flows are combined in a mass balance on the internal reference pressure <code>p_z;ref</code> (Formula 67). Air entering the zone is positive, air leaving it negative.</p>
+<p>When an <code>en16798_7</code> component is declared together with an AHU, the mass balance is solved with the mechanical flows of the same time step: an extract-only or unbalanced system draws its make-up air through leaks, vents, windows and passive ducts. Only the inflow from outdoors becomes a ventilation stream.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"natural"</span><span class="p">,</span>
+    <span class="s2">"ventilation_type"</span><span class="p">:</span> <span class="s2">"en16798_7"</span><span class="p">,</span>
+    <span class="s2">"profile"</span><span class="p">:</span> <span class="s2">"window_opening"</span><span class="p">,</span>            <span class="c1"># optional: window opening fraction</span>
+    <span class="s2">"zone"</span><span class="p">:</span> <span class="p">{</span>                               <span class="c1"># fields of ZoneAirflow</span>
+        <span class="s2">"height_m"</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span>
+        <span class="s2">"facade_area_m2"</span><span class="p">:</span> <span class="mf">120.0</span><span class="p">,</span>
+        <span class="s2">"roof_area_m2"</span><span class="p">:</span> <span class="mf">80.0</span><span class="p">,</span>
+        <span class="s2">"q50_per_m2"</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span>                  <span class="c1"># airtightness index at 50 Pa [m3/(h m2)]</span>
+        <span class="s2">"a_lea_m2"</span><span class="p">:</span> <span class="mf">200.0</span><span class="p">,</span>                  <span class="c1"># reference area of the index</span>
+        <span class="s2">"shield"</span><span class="p">:</span> <span class="s2">"normal"</span><span class="p">,</span>                 <span class="c1"># open | normal | shielded</span>
+        <span class="s2">"cross_ventilation"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"window_method"</span><span class="p">:</span> <span class="s2">"wind_temperature"</span><span class="p">,</span>  <span class="c1"># simplified | wind_temperature | pressure</span>
+        <span class="s2">"windows"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span><span class="s2">"max_area_m2"</span><span class="p">:</span> <span class="mf">1.2</span><span class="p">,</span> <span class="s2">"height_m"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"free_area_height_m"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+             <span class="s2">"orientation_deg"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"opening_ratio"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
+        <span class="p">],</span>
+        <span class="c1"># "passive_duct": {"c_atd": 20.0, "height_m": 6.0, ...}</span>
+    <span class="p">},</span>
+    <span class="s2">"outdoor_air_req_m3_h"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>            <span class="c1"># simplified airing, Formula (42)</span>
+    <span class="s2">"combustion_flow_m3_h"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>            <span class="c1"># Formula (35)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Rules and notes:</p>
+<ul>
+<li>Only one <code>en16798_7</code> component per zone: all air paths of a zone are solved together.</li>
+<li>The component profile is used as the window opening fraction.</li>
+<li>Table 7 gives the airtightness index in m³/h; it is applied per m² of <code>a_lea_m2</code>. For a total leakage in m³/h set <code>a_lea_m2 = 1</code>.</li>
+<li>Formulae (47)/(48) are cut in the printed scan; the stack term uses exponent 0.5 as in (45)/(46).</li>
+</ul>
+<p>Main functions for standalone use: <code>mechanical_flows</code> (Formulae 9-24), <code>required_supply_temperature</code> (LOAD_COMP, 7-8), <code>ZoneAirflow.solve</code> (1-6, 25-69), <code>method2_totals</code> (Method 2, national data) and <code>ahu_inputs</code> (outputs in the form required by the EN 16798-5-1 AHU).</p>
+<hr/>
+<h2 id="en-16798-5-1-air-handling-units">EN 16798-5-1 - air handling units<a class="headerlink" href="#en-16798-5-1-air-handling-units" title="Permanent link">¶</a></h2>
+<h3 id="single-zone-ahu-mechanical_supply">Single-zone AHU: <code>mechanical_supply</code><a class="headerlink" href="#single-zone-ahu-mechanical_supply" title="Permanent link">¶</a></h3>
+<p>The AHU is calculated at every time step and enters the zone only as one stream with <code>H_k = ρ·c_p·q_supply</code> and <code>T_source,k</code> equal to the delivered supply temperature.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"ahu"</span><span class="p">,</span>
+    <span class="s2">"ventilation_type"</span><span class="p">:</span> <span class="s2">"mechanical_supply"</span><span class="p">,</span>
+    <span class="s2">"profile"</span><span class="p">:</span> <span class="s2">"ventilation_profile"</span><span class="p">,</span>
+    <span class="s2">"supply_flow_m3_h"</span><span class="p">:</span> <span class="mf">3600.0</span><span class="p">,</span>                   <span class="c1"># extract defaults to supply</span>
+    <span class="s2">"sensible_heat_recovery_efficiency"</span><span class="p">:</span> <span class="mf">0.78</span><span class="p">,</span>    <span class="c1"># in [0, 1]</span>
+    <span class="s2">"supply_temperature_mode"</span><span class="p">:</span> <span class="s2">"fixed"</span><span class="p">,</span>           <span class="c1"># see the list below</span>
+    <span class="s2">"supply_temperature_setpoint_c"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span>
+    <span class="c1"># heat recovery and frost protection</span>
+    <span class="s2">"heat_recovery_type"</span><span class="p">:</span> <span class="s2">"PLATE_CROSS"</span><span class="p">,</span>          <span class="c1"># PLATE_CROSS | PLATE_COUNTER | ROT_NH | ROT_HYG | ROT_SORP | PUMP_CIRC | OTHER</span>
+    <span class="s2">"heat_recovery_control"</span><span class="p">:</span> <span class="s2">"modulating_bypass"</span><span class="p">,</span>
+    <span class="s2">"frost_control"</span><span class="p">:</span> <span class="s2">"exhaust_limit"</span><span class="p">,</span>
+    <span class="s2">"frost_exhaust_limit_c"</span><span class="p">:</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span>
+    <span class="c1"># coils and humidity</span>
+    <span class="s2">"heating_coil_max_power_w"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="s2">"cooling_coil_enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"supply_humidity_min_kg_kg"</span><span class="p">:</span> <span class="mf">0.006</span><span class="p">,</span>           <span class="c1"># humidification</span>
+    <span class="s2">"supply_humidity_max_kg_kg"</span><span class="p">:</span> <span class="mf">0.010</span><span class="p">,</span>           <span class="c1"># dehumidification</span>
+    <span class="s2">"humidifier_type"</span><span class="p">:</span> <span class="s2">"STEAM"</span><span class="p">,</span>                   <span class="c1"># STEAM | ADIABATIC | CONTACT | ROT_SPRAY | HI_PRES | HYBRID | OTHER</span>
+    <span class="c1"># fans</span>
+    <span class="s2">"supply_fan_specific_power_w_per_m3_s"</span><span class="p">:</span> <span class="mf">1000.0</span><span class="p">,</span>
+    <span class="s2">"extract_fan_specific_power_w_per_m3_s"</span><span class="p">:</span> <span class="mf">800.0</span><span class="p">,</span>
+    <span class="s2">"fan_performance_model"</span><span class="p">:</span> <span class="s2">"en16798_5_1"</span><span class="p">,</span>
+    <span class="c1"># data sets</span>
+    <span class="s2">"national_data"</span><span class="p">:</span> <span class="s2">"IT"</span><span class="p">,</span>                        <span class="c1"># IT (default) | EN</span>
+    <span class="s2">"annex_d_version"</span><span class="p">:</span> <span class="s2">"amended"</span><span class="p">,</span>                 <span class="c1"># rotary exchangers: "amended" (EPB Center, default) | "2017" (printed text)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The complete list of keys, defaults and units is in the <a href="../reference/configuration/">configuration reference</a> and in the module source. Additional groups of keys cover duct and AHU leakage (<code>duct_leakage_class</code>, <code>ahu_leakage_class</code>, <code>duct_location</code>), recirculation (<code>recirculation_control</code>: <code>none</code>, <code>fix</code>, <code>variable</code>), adiabatic cooling (<code>adiabatic_cooling</code>), the ground heat exchanger of Annex C (<code>ground_exchanger</code>) and fan positions and efficiencies.</p>
+<p>Implemented parts of EN 16798-5-1:</p>
+<ul>
+<li><strong>Supply temperature control</strong> (<code>supply_temperature_mode</code>): <code>fixed</code>, <code>scheduled</code>, <code>outdoor_compensated</code>, <code>extract_compensated</code>, and the EN 16798-5-1 SUP_AIR_TEMP_CTRL modes <code>none</code> (NO_CTRL), <code>oda_compensated</code> (ODA_COMP, 29b) and <code>load_compensated</code> (LOAD_COMP, 29c). The extract-compensated controller is not listed in Table B.2 and is provided as a generic piecewise-linear controller.</li>
+<li><strong>Heat and moisture recovery</strong> (6.4.3.2.6, Formulae 40-45) with the corrections for leakage and frost; rotary heat exchangers according to Annex D (EPB Center spreadsheet version <code>"amended"</code> by default, <code>"2017"</code> for the printed text).</li>
+<li><strong>Frost protection</strong> by exhaust temperature limit or effectiveness reduction (Formula 46).</li>
+<li><strong>Cooling and dehumidification</strong> (53-63), <strong>humidification</strong> (65-66) and <strong>heating</strong> (67-69), with coil capacity limits.</li>
+<li><strong>Fans and auxiliary energy</strong>: specific fan power or EN 16798-5-1 part-load relations, fan heat to the air stream.</li>
+<li><strong>Ground preheating</strong> (Annex C), <strong>unbalanced flows</strong> and <strong>recirculation</strong>.</li>
+<li>Default values of Tables B.6, B.7, B.8 and constants of Table 27; national data sets <code>EN</code> and <code>IT</code>.</li>
+</ul>
+<p>Conventions:</p>
+<ol>
+<li>The extract air entering heat recovery is the zone air temperature of the <strong>previous time step</strong> (no algebraic loop in the solver).</li>
+<li>Fractional profile values are <strong>flow fractions</strong> (reduced fan speed), not ON/OFF duty cycles. Values outside [0, 1] raise <code>ValueError</code>.</li>
+<li>Coil, humidifier and fan energy are <strong>system results</strong>, exported as hourly columns (<code>Q_ahu_coil*</code>, <code>Q_ahu_cool*</code>, <code>Q_ahu_hr</code>, <code>P_ahu_fan</code>, <code>T_ahu_sup*</code>, <code>q_sup_m3h</code>, <code>q_ext_m3h</code>, <code>ahu_bypass</code>, <code>ahu_frost</code>). They are not added to the zone balance, because the zone already receives the conditioned supply air.</li>
+<li>When the extract flow exceeds the supply, the difference enters the zone from outdoors (or through the EN 16798-7 paths, if declared).</li>
+</ol>
+<p>Default AHU configurations give the same results as version 2.1.7.</p>
+<h3 id="central-multizone-ahu-central_ahus">Central multizone AHU: <code>central_ahus</code><a class="headerlink" href="#central-multizone-ahu-central_ahus" title="Permanent link">¶</a></h3>
+<p>In a multizone building one AHU can serve several zones through a duct network (6.4.2, 6.4.3.2.1). Each zone has a constant-volume or VAV terminal unit. At every step:</p>
+<ol>
+<li>Each VAV terminal sizes its flow from the zone sensible load of the previous step, between its minimum and maximum flow.</li>
+<li>The AHU flow follows <code>air_flow_control</code> (Formulae 23-24): <code>no_ctrl</code>, <code>on_off</code>, <code>multi_stage</code> or <code>variable</code>.</li>
+<li>The AHU flow is shared among the zones in proportion to their requirement (Formulae 6-7).</li>
+<li>The extract air is the flow-weighted mix of the zone air of the previous step.</li>
+<li>One AHU step is calculated; the supply reaches every zone at the same temperature.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="s2">"central_ahus"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"AHU-1"</span><span class="p">,</span>
+        <span class="s2">"air_flow_control"</span><span class="p">:</span> <span class="s2">"variable"</span><span class="p">,</span>
+        <span class="s2">"min_flow_ratio"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+        <span class="s2">"sensible_heat_recovery_efficiency"</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">,</span>
+        <span class="s2">"supply_temperature_setpoint_c"</span><span class="p">:</span> <span class="mf">16.0</span><span class="p">,</span>
+        <span class="s2">"recirculation_control"</span><span class="p">:</span> <span class="s2">"variable"</span><span class="p">,</span>
+        <span class="s2">"operation_schedule"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">7</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">12</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">5</span><span class="p">,</span>   <span class="c1"># 24 hourly values</span>
+        <span class="s2">"zones"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span><span class="s2">"zone"</span><span class="p">:</span> <span class="s2">"office_N"</span><span class="p">,</span> <span class="s2">"supply_flow_max_m3_h"</span><span class="p">:</span> <span class="mi">1200</span><span class="p">,</span> <span class="s2">"outdoor_air_flow_m3_h"</span><span class="p">:</span> <span class="mi">400</span><span class="p">,</span> <span class="s2">"vav"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="p">{</span><span class="s2">"zone"</span><span class="p">:</span> <span class="s2">"office_S"</span><span class="p">,</span> <span class="s2">"supply_flow_max_m3_h"</span><span class="p">:</span> <span class="mi">1500</span><span class="p">,</span> <span class="s2">"outdoor_air_flow_m3_h"</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s2">"vav"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="p">],</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>With variable recirculation the outdoor-air share is set so that every zone receives its <code>outdoor_air_flow_m3_h</code> (Formula 35a). When the flow limits make this impossible, a warning is issued, the hours are counted in <code>oda_deficit_hours</code>, and <code>q_oda_m3h_&lt;ahu&gt;_&lt;zone&gt;</code> reports the outdoor air actually received.</p>
+<hr/>
+<h2 id="en-16798-5-2-packaged-ventilation-units-method-2">EN 16798-5-2 - packaged ventilation units (Method 2)<a class="headerlink" href="#en-16798-5-2-packaged-ventilation-units-method-2" title="Permanent link">¶</a></h2>
+<p><code>ventilation_16798_5_2</code> implements the monthly, yearly or bin method for small packaged ventilation units (typically residential):</p>
+<ul>
+<li>ventilation stages <code>k</code>, heat recovery or recirculation;</li>
+<li>preheating and precooling (frost protection, ground heat exchanger, solar air panel), reheating;</li>
+<li>duct and casing losses, fan and auxiliary energy;</li>
+<li>the <strong>extract-air heat pump</strong> for domestic hot water, space heating and space cooling.</li>
+</ul>
+<p>Humidification, dehumidification and the fan temperature rise are outside the scope of the method.</p>
+<p>The module is <strong>not called by the simulation engine</strong>: it is used after an hourly run or on its own.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">pybuildingenergy.source</span> <span class="kn">import</span> <span class="n">ventilation_16798_5_2</span> <span class="k">as</span> <span class="n">v52</span>
+
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">v52</span><span class="o">.</span><span class="n">Unit52Config</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>            <span class="c1"># unit, heat recovery, ducts, heat pump (HeatPumpData)</span>
+<span class="n">stage</span> <span class="o">=</span> <span class="n">v52</span><span class="o">.</span><span class="n">Stage</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>                 <span class="c1"># ventilation stage template</span>
+
+<span class="c1"># one interval (month, year or bin)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">v52</span><span class="o">.</span><span class="n">calculate_interval</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">v52</span><span class="o">.</span><span class="n">IntervalInputs</span><span class="p">(</span><span class="o">...</span><span class="p">))</span>
+
+<span class="c1"># monthly intervals built from an hourly ISO 52016-1 result</span>
+<span class="n">monthly</span> <span class="o">=</span> <span class="n">v52</span><span class="o">.</span><span class="n">monthly_from_hourly</span><span class="p">(</span><span class="n">hourly_df</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">stage</span><span class="p">)</span>
+</code></pre></div>
+<p>Units follow the standard: flows in m³/h, temperatures in °C, times in h, energies in kWh, powers in kW.</p>
+<p>Deviations from the printed text:</p>
+<ul>
+<li>In Formula (20) the extract duct heat loss lowers the extract air temperature (printed <code>+</code>), as in EN 16798-5-1 (18).</li>
+<li>Formula (46) deducts the domestic hot water energy twice, as printed. <code>HeatPumpData(deduct_dhw_energy_46=False)</code> removes the double deduction.</li>
+</ul>
+<hr/>
+<h2 id="validation-and-references">Validation and references<a class="headerlink" href="#validation-and-references" title="Permanent link">¶</a></h2>
+<ul>
+<li>ASHRAE 140-2023 Section 11 air-side tests (fan-coil AE100 and single-zone AE200 series) are used to check the EN 16798-5-1 AHU (from version 2.2.1; reference results are not distributed).</li>
+<li><a href="https://github.com/EURAC-EEBgroup/pyBuildingEnergy/blob/master/docs/ventilation_ahu_audit.html">Ventilation and AHU implementation audit</a></li>
+<li><a href="../reference/configuration/">AHU configuration reference</a></li>
+<li>API: <code>ventilation_16798_7</code>, <code>ventilation_16798_5_1</code>, <code>ahu_moisture_16798_5_1</code>, <code>central_ahu_16798_5_1</code> and <code>ventilation_16798_5_2</code> in the <a href="../reference/components/">component reference</a>.</li>
+</ul>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.07f07601.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+<script src="../assets/javascripts/bundle.56dfad97.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

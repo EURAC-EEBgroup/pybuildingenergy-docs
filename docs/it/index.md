@@ -7,7 +7,7 @@
 
 
 *Citaci se usi questo library*: 
-[![DOI](https://zenodo.org/badge/761715706.svg)](https://zenodo.org/doi/10.5281/zenodo.10887919)
+[![DOI](assets/images/doi-badge.svg)](https://zenodo.org/doi/10.5281/zenodo.10887919)
 ---
 
 
@@ -77,7 +77,7 @@ La revisione più recente del EPBD è stata pubblicata in maggio 2024, ulteriorm
 
 ### **pyBuildingEnergy: la libreria python per l'analisi del performance energetico**
 
-**pyBuildingEnergy** ha lo scopo di fornire un'analisi del performance energetico sia in termini di energia che di comfort. In questa versione iniziale, è possibile valutare il performance energetico dell'edificio utilizzando ISO EN 52106-1:2018, EN ISO 52010-1:2018, EN 15316-1:2018, EN 16798-1:2018, EN 16798-7:2018, etc.. Additional modules will be added for a more comprehensive evaluation of performance, assessing ventilation, renewable energies, HVAC systems, etc.
+**pyBuildingEnergy** consente di valutare le prestazioni energetiche e il comfort degli edifici. La libreria utilizza EN ISO 52016-1:2018, EN ISO 52010-1:2018, EN 15316-1:2018, EN 16798-1:2018, EN 16798-7:2018 e gli standard correlati. Sono disponibili moduli per ventilazione, fonti rinnovabili e sistemi HVAC.
 I metodi di calcolo attualmente disponibili per l'analisi del performance energetico sono i seguenti:
 
 - [x] Calore sensibile (sensible) per  riscaldamento e raffrescamento, con calcolo orario e mensile; 
@@ -97,7 +97,7 @@ ISO EN 52016-1:2018 is applicable to buildings at the design stage, to new build
 
 ### **Weather Data**
 
-The tool can use wather data coming from 2 main sources:
+Lo strumento può utilizzare dati meteorologici provenienti da due fonti principali:
 
 - pvgis api (https://re.jrc.ec.europa.eu/pvg_tools/en/) - PHOTOVOLTAIC GEOGRAPHICAL INFORMATION SYSTEM
 - .epw file from https://www.ladybug.tools/epwmap/
@@ -107,7 +107,7 @@ More details in the example folder
 ### **Domestic Hot Water - DHW**
 
 - [x] Calculation of volume and energy need for domestic hot water according to EN 12831-3. 
-- [] Assessment of thermal load based on the type of DHW system
+- [x] Valutazione del carico di progetto per ACS secondo EN 12831-3
 
 ### **Primary energy for heating**
 - [x] Calculation of primary energy for heating according to EN 15316-1:2018
@@ -166,11 +166,11 @@ Infinite - This project has received funding from the European Union’s Horizon
 Moderate - Horizon Europe research and innovation programme under grant agreement No 101069834, 
 with the aim of contributing to the development of open products useful for defining plausible scenarios for the decarbonization of the built environment
 
-Reagrding the DHW Calculation: 
+Per il calcolo dell'ACS:
 The work was developed using the regulations and results obtained from the spreadsheet created by the EPBCenter.
 
 
-## <h2 style="font-family: 'Segoe UI', TTahoma, Geneva, Verdana, sans-serif; color: #df1b12;">References</h2>
+## <h2>Riferimenti</h2>
 
 1. **EPB Center** - The Energy Performance of Buildings Directive (EPBD)  
    https://epb.center/epb-standards/the-energy-performance-of-buildings-directive-epbd/

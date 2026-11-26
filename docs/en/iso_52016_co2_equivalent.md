@@ -3,6 +3,12 @@
 This document explains how to calculate CO₂-equivalent emissions (CO₂e) from the results of an energy simulation.  
 The method aligns with **ISO 52000**, **EN 15603**, and **GHG Protocol** frameworks.
 
+!!! note "Illustrative method"
+    The script on this page is a stand-alone pandas example of the method; it is not part of the library API.
+    In pyBuildingEnergy, delivered/exported energy weighting (primary energy and CO₂) is implemented by
+    `PrimaryEnergyAccountingCalculator` in `pybuildingenergy.source.primary_energy_52000_1`
+    (EN ISO 52000-1). See the [component reference](reference/components.md).
+
 ---
 
 ## 📊 Required Data from the Simulation

@@ -109,7 +109,7 @@ It walks through inputs, preprocessing, per‑timestep assembly of the linear sy
     - Lump **adiabatic** surface capacities into `C_int` (robustness).
     - Per-surface areal capacities from `Areal_heat_capacity_of_element` → mapped into `C_state` at the corresponding node indices.
 3. **Conductances**:
-    - From `Conduttance_node_of_element` (array `h_pli_eli`) for intra‑element conduction links.
+    - From `Conductance_node_of_element` (array `h_pli_eli`) for intra‑element conduction links.
 4. **Radiative mean**:
     - Internal mean radiative heat transfer coefficient (area‑weighted).
 

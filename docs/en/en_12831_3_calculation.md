@@ -67,7 +67,7 @@ def generate_calendar(nation_name: str, year: int) -> pd.DataFrame
 ## <h2 style="color:#df1b12; margin-bottom:0px; font-weight:bold"><strong>Get daily volume</strong></h2>
 
 ```python 
-def calc_V_w_day_trough_V_w_p_day(method: str = None, building_area: float = None, building_type: str = None, V_w_p_day: float = None) -> float
+def calc_V_w_day_through_V_w_p_day(method: str = None, building_area: float = None, building_type: str = None, V_w_p_day: float = None) -> float
 ```
 
 ### Inputs
@@ -135,10 +135,10 @@ def Volume_and_energy_DHW_calculation(
     sum_fractions: pd.DataFrame,
     total_days: int,
     hourly_fractions: pd.DataFrame,
-    teta_W_draw: float,
-    teta_w_c_ref: float,
-    teta_w_h_ref: float,
-    teta_W_cold: float,
+    theta_W_draw: float,
+    theta_w_c_ref: float,
+    theta_w_h_ref: float,
+    theta_W_cold: float,
     mode_calc: str,
     building_type_B3: str,
     building_area: float,
@@ -159,7 +159,7 @@ def Volume_and_energy_DHW_calculation(
 | `sum_fractions`: DataFrame of summed hourly fractions. |
 | `total_days`: total days in the year. |
 | `hourly_fractions`: hourly distribution per day type. |
-| `teta_W_draw`, `teta_w_c_ref`, `teta_w_h_ref`, `teta_W_cold`: temperature parameters [°C]. |
+| `theta_W_draw`, `theta_w_c_ref`, `theta_w_h_ref`, `theta_W_cold`: temperature parameters [°C]. |
 | `mode_calc`: `'area' | 'number_of_units' | 'volume_type_bui'`. |
 | `building_type_B3`, `building_type_B5`: EPB classification strings. |
 | `residential_typology`: key from table B_5 modified. |
@@ -175,8 +175,8 @@ Core routine computing **daily**, **monthly**, and **yearly** DHW **volume** and
 - `yearly_volume`: total yearly volume [m³]
 - `Q_W_nd_d`: daily energy [kWh]
 - `V_W_nd_h_i`: hourly volume DataFrame
-- `daily_cons_volume`: list[float] hourly volume per day type
-- `daily_cons_energy`: list[float] hourly energy per day type
+- `hourly_cons_volume`: list[float] hourly volume over the calendar year (day type taken from `country_calendar`)
+- `hourly_cons_energy`: list[float] hourly energy over the calendar year (day type taken from `country_calendar`)
 
 ### Raises
 - `ValueError` for invalid modes or types.
